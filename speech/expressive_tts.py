@@ -1,23 +1,3 @@
-# Expressive speech: the LLM directs how each reply sounds.
-#
-# With expressive=True the LLM may mark its reply with delivery tags --
-# <<sympathetic>>, [[laugh]], [[pause]] -- and the TTS performs them in its own
-# markup. Captions and transcripts never show them.
-#
-# Works with Cartesia (Sonic 3+), Fish Audio (S2+), Inworld, Mistral (Voxtral 3),
-# Camb (mars-instruct), Azure (DragonHD voices), ElevenLabs (v3/v4) and Gemini
-# (3.8 TTS). Other TTS providers still get [[pause]]; any other tag is dropped,
-# never spoken.
-#
-# Every turn prints, in order:
-#   USER     what the caller said
-#   LLM      the raw reply, tags and all (what goes into chat history)
-#   TTS  >   each segment as sent to the TTS, tags rendered
-#   CAPTION  the transcript the room sees -- flagged LEAK if a tag got through
-#   metrics  LLM time-to-first-token and TTS time-to-first-byte
-#
-# Try "tell me a joke", "my flight got cancelled", "I got the job!".
-
 import re
 import time
 
