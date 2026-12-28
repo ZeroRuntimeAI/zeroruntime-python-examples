@@ -23,6 +23,7 @@ vision/            showing the model what the camera sees
 avatars/           giving the agent a face                              *
 duplex/            OpenAI Live duplex model gpt-live-1 support            *
 distributed-agents/       one call across agents in separate processes            *
+yaml_agent/        an agent defined in YAML, served with zeroruntime.load()
 ```
 
 `*` — some examples in these folders need an account, an extra package or a
@@ -75,7 +76,7 @@ this repo, though no single example needs all of them:
 DEEPGRAM_API_KEY=...      # DeepgramSTT
 CARTESIA_API_KEY=...      # CartesiaTTS
 ELEVENLABS_API_KEY=...    # ElevenLabsTTS
-GOOGLE_API_KEY=...        # GoogleLLM, GoogleTTS, GeminiRealtime
+GOOGLE_API_KEY=...        # GoogleLLM, GoogleTTS, GeminiTTS, GeminiRealtime
 OPENAI_API_KEY=...        # OpenAILLM, OpenAITTS
 ANTHROPIC_API_KEY=...     # AnthropicLLM
 SARVAMAI_API_KEY=...      # SarvamAISTT, SarvamAITTS
@@ -164,6 +165,7 @@ Open it and talk to the agent. Ctrl-C to stop.
 | `speech/cached_tts.py` | Fixed phrases synthesised once and replayed as PCM |
 | `speech/background_audio.py` | Ambience under the call, from the start or mid-call |
 | `speech/wakeup_call.py` | Nudging a caller who has gone quiet |
+| `speech/expressive_tts.py` | The LLM tags each reply with emotion, sounds and pace; the TTS performs them, captions stay clean |
 
 ### Telephony
 
@@ -204,3 +206,13 @@ Open it and talk to the agent. Ctrl-C to stop.
 | --- | --- |
 | `duplex/openai_live_delegate_llm.py` | Sending that reasoning to an LLM you choose instead |
 | `duplex/openai_live_restaurant_booking.py` | Booking a table, with a full slot that frees up mid-call |
+
+### YAML agents
+
+| File | What it shows |
+| --- | --- |
+| `yaml_agent/sunrise-clinic/spec.yaml` | The agent, its pipeline and subagents in YAML; `${NAME}` from `environment:` |
+| `yaml_agent/sunrise-clinic/subagent/intake.yaml` | A subagent's steps, each completed by a result dataclass; hand-over on exit |
+| `yaml_agent/sunrise-clinic/subagent/scheduling.yaml` | A subagent on its own LLM, opening with a hook and closing with a goodbye line |
+| `yaml_agent/sunrise-clinic/tools/clinic.py` | Every tool, hook and result the YAML names |
+| `yaml_agent/sunrise-clinic/run.py` | Loads and serves the spec; `--check` validates it without a call |
